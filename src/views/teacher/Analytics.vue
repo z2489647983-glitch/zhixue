@@ -6,6 +6,9 @@
         <h1 class="page-title">数据分析</h1>
         <p class="page-subtitle">考试整体统计、题目正确率与选项分布</p>
       </div>
+      <div class="no-print" style="text-align: right;">
+        <button class="print-btn" @click="window.print()">打印分析报告</button>
+      </div>
       <div class="exam-selector">
         <span class="selector-label">选择考试：</span>
         <div class="exam-chips">
@@ -554,5 +557,25 @@ function typeLabel(type) {
 @media (max-width: 800px) {
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .flex-row { grid-template-columns: 1fr; }
+}
+
+.print-btn {
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.print-btn:hover { background: var(--color-primary); color: #fff; }
+
+@media print {
+  .stats-row, .flex-row { break-inside: avoid; }
+  .dist-item, .rank-row { break-inside: avoid; }
+  .qs-item { break-inside: avoid; }
+  .qs-bar-track { background: #ddd !important; }
 }
 </style>

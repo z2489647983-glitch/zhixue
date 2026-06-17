@@ -4,7 +4,10 @@
     <div class="page-header">
       <div>
         <h1 class="page-title">错题本</h1>
-        <p class="page-subtitle"></p>
+        <p class="page-subtitle">按考点归类复习，逐一攻克薄弱环节</p>
+      </div>
+      <div class="no-print" style="text-align: right;">
+        <button class="print-btn" @click="window.print()">打印错题手册</button>
       </div>
       <div class="student-selector">
         <span class="selector-label">当前学生：</span>
@@ -564,5 +567,23 @@ function barColor(rate) {
 
 @media (max-width: 700px) {
   .stats-row { grid-template-columns: 1fr; }
+}
+
+.print-btn {
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.print-btn:hover { background: var(--color-primary); color: #fff; }
+
+@media print {
+  .mistake-card { break-inside: avoid; }
+  .error-bar-item, .point-group { break-inside: avoid; }
 }
 </style>

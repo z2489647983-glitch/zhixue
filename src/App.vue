@@ -355,4 +355,15 @@ body {
 .sidebar.collapsed ~ .main-content {
   margin-left: 60px;
 }
+
+/* ===== Print Styles ===== */
+@media print {
+  .sidebar, .collapse-btn { display: none !important; }
+  .main-content { margin-left: 0 !important; padding: 16px !important; }
+  .page-header button, .exam-tabs, .exam-chips, .student-selector,
+  .exam-selector, .no-print { display: none !important; }
+  .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+  body { background: #fff !important; }
+  @page { margin: 1.5cm; }
+}
 </style>

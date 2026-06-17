@@ -742,4 +742,24 @@ function typeLabel(type) {
   .stats-row { grid-template-columns: repeat(2, 1fr); }
   .charts-row { grid-template-columns: 1fr; }
 }
+
+.print-btn {
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.print-btn:hover { background: var(--color-primary); color: #fff; }
+
+@media print {
+  .stats-row, .charts-row { break-inside: avoid; }
+  .chart-svg { max-width: 100%; }
+  .score-table { font-size: 12px; }
+  .score-table th, .score-table td { padding: 6px 8px; }
+}
 </style>

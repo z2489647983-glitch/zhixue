@@ -6,6 +6,9 @@
         <h1 class="page-title">批改试卷</h1>
         <p class="page-subtitle">逐题批阅，失分题目自动记入学生错题本</p>
       </div>
+      <div class="no-print" style="text-align: right;">
+        <button class="print-btn" @click="window.print()">打印成绩单</button>
+      </div>
       <div class="exam-selector">
         <span class="selector-label">选择考试：</span>
         <div class="exam-chips">
@@ -673,6 +676,26 @@ function typeLabel(type) {
   .student-list-panel {
     position: static;
   }
+}
+
+.print-btn {
+  padding: 8px 20px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+.print-btn:hover { background: var(--color-primary); color: #fff; }
+
+@media print {
+  .question-card { break-inside: avoid; }
+  .grading-layout { display: block !important; }
+  .student-list-panel { display: none !important; }
+  .grading-area { width: 100% !important; }
 }
 </style>
               
